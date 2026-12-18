@@ -21,6 +21,8 @@ Apuntes personales de **IBM App Connect Enterprise (ACE / IIB)** tomados durante
 | [05-recorrer-estructuras](05-recorrer-estructuras/README.md) | Recorrer listas con `REFERENCE` + `WHILE` |
 | [06-trazas-logs](06-trazas-logs/README.md) | Cómo plantear las trazas (logs) |
 | [07-publicador-suscriptores](07-publicador-suscriptores/README.md) | Organizar publicador y suscriptores en aplicaciones |
+| [08-manejo-errores](08-manejo-errores/README.md) | Detectar y lanzar errores, manejadores |
+| [ejercicios-propuestos](ejercicios-propuestos/README.md) | Ejercicios inventados para practicar (enunciado y solución) |
 
 ## Cómo escribo el ESQL
 
