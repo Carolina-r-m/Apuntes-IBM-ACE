@@ -1,0 +1,8 @@
+# Ficheros de proyecto y despliegue (no se suben)
+*.bar
+*.log
+.metadata/
+bin/
+# Sistema
+.DS_Store
+Thumbs.db
