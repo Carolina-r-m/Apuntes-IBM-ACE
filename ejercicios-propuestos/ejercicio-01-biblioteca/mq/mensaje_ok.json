@@ -1,0 +1,18 @@
+{
+  "libros": {
+    "Item": [
+      {
+        "titulo": "Libro A",
+        "paginas": 120
+      },
+      {
+        "titulo": "Libro B",
+        "paginas": 300
+      },
+      {
+        "titulo": "Libro C",
+        "paginas": 80
+      }
+    ]
+  }
+}

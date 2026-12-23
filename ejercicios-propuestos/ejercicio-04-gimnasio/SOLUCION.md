@@ -1,5 +1,7 @@
 # Solución · Ejercicio 04 · Gimnasio
 
+Código listo para copiar: [Gimnasio_Alta.esql](Gimnasio_Alta.esql)
+
 ```sql
 CREATE COMPUTE MODULE Gimnasio_Alta
 	CREATE FUNCTION Main() RETURNS BOOLEAN

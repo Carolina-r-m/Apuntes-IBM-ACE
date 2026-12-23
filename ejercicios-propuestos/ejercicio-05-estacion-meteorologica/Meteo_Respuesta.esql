@@ -1,0 +1,16 @@
+CREATE COMPUTE MODULE Meteo_Respuesta
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		-- 1. Copiamos el LocalEnvironment y las propiedades para que HTTPReply sepa a quién responder
+		SET OutputLocalEnvironment = InputLocalEnvironment;
+		SET OutputRoot.Properties = InputRoot.Properties;
+
+		-- 2. Todo ha ido bien, respondemos 200
+		SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 200;
+
+		-- 3. Devolvemos el mismo resumen que se ha guardado en el fichero
+		SET OutputRoot.JSON = InputRoot.JSON;
+
+		RETURN TRUE;
+	END;
+END MODULE;

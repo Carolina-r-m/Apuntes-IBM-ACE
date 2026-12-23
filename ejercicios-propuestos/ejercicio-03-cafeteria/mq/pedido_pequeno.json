@@ -1,0 +1,14 @@
+{
+  "pedido": {
+    "mesa": 2,
+    "lineas": {
+      "Item": [
+        {
+          "producto": "Cafe con leche",
+          "cantidad": 2,
+          "precio": 1.5
+        }
+      ]
+    }
+  }
+}

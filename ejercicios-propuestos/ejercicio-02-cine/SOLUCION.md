@@ -1,5 +1,7 @@
 # Solución · Ejercicio 02 · Cine
 
+Código listo para copiar: [Cine_Sesiones.esql](Cine_Sesiones.esql)
+
 ```sql
 CREATE COMPUTE MODULE Cine_Sesiones
 	CREATE FUNCTION Main() RETURNS BOOLEAN

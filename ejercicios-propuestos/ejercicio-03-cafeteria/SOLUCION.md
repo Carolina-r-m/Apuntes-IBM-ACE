@@ -1,5 +1,7 @@
 # Solución · Ejercicio 03 · Cafetería
 
+Código listo para copiar: [Cafeteria_Pedido.esql](Cafeteria_Pedido.esql)
+
 ```sql
 CREATE COMPUTE MODULE Cafeteria_Pedido
 	CREATE FUNCTION Main() RETURNS BOOLEAN

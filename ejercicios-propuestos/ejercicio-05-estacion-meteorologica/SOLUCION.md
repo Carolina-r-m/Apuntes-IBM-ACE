@@ -1,6 +1,8 @@
 # Solución · Ejercicio 05 · Estación meteorológica
 
-Solo se muestra el primer Compute (el que calcula y prepara el fichero). El segundo Compute, antes del `HTTPReply`, solo tiene que copiar el `LocalEnvironment` original y devolver el mismo resumen.
+Código listo para copiar: [Meteo_Resumen.esql](Meteo_Resumen.esql)
+
+Hay dos módulos: [Meteo_Resumen.esql](Meteo_Resumen.esql) (calcula y prepara el fichero, abajo) y [Meteo_Respuesta.esql](Meteo_Respuesta.esql) (el Compute antes del `HTTPReply`, sin probar).
 
 ```sql
 CREATE COMPUTE MODULE Meteo_Resumen

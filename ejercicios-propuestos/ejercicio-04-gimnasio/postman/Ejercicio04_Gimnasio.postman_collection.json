@@ -1,0 +1,224 @@
+{
+  "info": {
+    "name": "Ejercicio 04 - Gimnasio (inventado)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "local",
+      "value": "http://localhost:7082"
+    }
+  ],
+  "item": [
+    {
+      "name": "Alta correcta (201; solo la primera vez)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/gimnasio/socios",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "gimnasio",
+            "socios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"44444444D\",\n  \"nombre\": \"Ana Nueva\",\n  \"email\": \"ana@ejemplo.test\",\n  \"plan\": \"PREMIUM\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Falta el email",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/gimnasio/socios",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "gimnasio",
+            "socios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"44444444D\",\n  \"nombre\": \"Ana Nueva\",\n  \"plan\": \"PREMIUM\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Plan ORO",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/gimnasio/socios",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "gimnasio",
+            "socios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"44444444D\",\n  \"nombre\": \"Ana Nueva\",\n  \"email\": \"ana@ejemplo.test\",\n  \"plan\": \"ORO\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Email sin arroba",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/gimnasio/socios",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "gimnasio",
+            "socios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"44444444D\",\n  \"nombre\": \"Ana Nueva\",\n  \"email\": \"anaejemplo.test\",\n  \"plan\": \"PREMIUM\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DNI repetido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 409\", function () { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/gimnasio/socios",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "gimnasio",
+            "socios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"11111111A\",\n  \"nombre\": \"Ana Nueva\",\n  \"email\": \"ana@ejemplo.test\",\n  \"plan\": \"PREMIUM\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

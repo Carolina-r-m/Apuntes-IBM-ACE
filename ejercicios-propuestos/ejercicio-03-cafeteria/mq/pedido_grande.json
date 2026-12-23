@@ -1,0 +1,29 @@
+{
+  "pedido": {
+    "mesa": 4,
+    "lineas": {
+      "Item": [
+        {
+          "producto": "Cafe con leche",
+          "cantidad": 2,
+          "precio": 1.5
+        },
+        {
+          "producto": "Tostada con tomate",
+          "cantidad": 1,
+          "precio": 2.8
+        },
+        {
+          "producto": "Zumo de naranja",
+          "cantidad": 3,
+          "precio": 3.2
+        },
+        {
+          "producto": "Tarta de queso",
+          "cantidad": 2,
+          "precio": 4.5
+        }
+      ]
+    }
+  }
+}

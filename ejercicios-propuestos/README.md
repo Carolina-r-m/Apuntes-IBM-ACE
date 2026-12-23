@@ -13,3 +13,11 @@ Ejercicios **inventados** para practicar por tu cuenta. No pertenecen a ninguna 
 Intenta resolverlos antes de mirar la solución.
 
 > Las soluciones **no se han ejecutado** contra un servidor real: son una propuesta para comparar con la tuya. Si encuentras algún fallo, corrígelo en tu copia.
+
+## Para importar y probar
+Cada ejercicio trae:
+- `EjXX_Nombre.zip`: proyecto para importar en el Toolkit (*File > Import > Existing Projects into Workspace > Select archive file*). Una aplicación por ejercicio, con nombre distinto, para no pisar otras.
+- `COMO_PROBAR.md`: pasos de importación, base de datos, colas y pruebas.
+- `postman/` (ejercicios HTTP) o `mq/` (ejercicios con colas, para MQ Explorer).
+
+> Los proyectos del Toolkit están generados a mano y **no se han abierto en un Toolkit real**. Si algo marca error al importar, revisa las propiedades de los nodos que indica cada `COMO_PROBAR.md`.

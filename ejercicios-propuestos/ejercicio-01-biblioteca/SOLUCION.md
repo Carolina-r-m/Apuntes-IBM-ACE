@@ -1,5 +1,7 @@
 # Solución · Ejercicio 01 · Biblioteca
 
+Código listo para copiar: [Biblioteca_Compute.esql](Biblioteca_Compute.esql)
+
 ```sql
 CREATE COMPUTE MODULE Biblioteca_Compute
 	CREATE FUNCTION Main() RETURNS BOOLEAN

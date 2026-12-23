@@ -1,0 +1,182 @@
+{
+  "info": {
+    "name": "Ejercicio 05 - Estacion meteorologica (inventado)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "local",
+      "value": "http://localhost:7082"
+    }
+  ],
+  "item": [
+    {
+      "name": "Resumen correcto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/meteo/lecturas",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "meteo",
+            "lecturas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estacion\": \"Estacion Norte\",\n  \"lecturas\": [\n    {\n      \"hora\": \"08:00\",\n      \"temperatura\": 6.5\n    },\n    {\n      \"hora\": \"12:00\",\n      \"temperatura\": 14.0\n    },\n    {\n      \"hora\": \"16:00\",\n      \"temperatura\": 17.5\n    },\n    {\n      \"hora\": \"20:00\",\n      \"temperatura\": 9.0\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Falta la estacion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/meteo/lecturas",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "meteo",
+            "lecturas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lecturas\": [\n    {\n      \"hora\": \"08:00\",\n      \"temperatura\": 6.5\n    },\n    {\n      \"hora\": \"12:00\",\n      \"temperatura\": 14.0\n    },\n    {\n      \"hora\": \"16:00\",\n      \"temperatura\": 17.5\n    },\n    {\n      \"hora\": \"20:00\",\n      \"temperatura\": 9.0\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Lista vacia",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/meteo/lecturas",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "meteo",
+            "lecturas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estacion\": \"Estacion Norte\",\n  \"lecturas\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Lectura sin temperatura",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/meteo/lecturas",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "meteo",
+            "lecturas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estacion\": \"Estacion Norte\",\n  \"lecturas\": [\n    {\n      \"hora\": \"08:00\",\n      \"temperatura\": 6.5\n    },\n    {\n      \"hora\": \"12:00\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
