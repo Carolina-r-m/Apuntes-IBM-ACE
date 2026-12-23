@@ -23,11 +23,28 @@ CREATE COMPUTE MODULE Cine_Sesiones
 		-- 4. Traza de inicio
 		CALL EscribirLog('INFO', 'Inicio del flujo Cine_Sesiones');
 
-		-- 5. Sin fecha (o con un formato raro) no se puede consultar
-		IF fecha IS NULL OR LENGTH(fecha) <> 10 THEN
+		-- 5. Comprobamos que la fecha existe de verdad (2027-13-45 no vale)
+		DECLARE fechaValida INTEGER 0;
+		IF LENGTH(COALESCE(fecha, '')) = 10 THEN
+			CONSULTA_FECHA : BEGIN ATOMIC
+				SET Environment.Fecha.Fila[] =
+					PASSTHRU('SELECT CASE WHEN TRY_CONVERT(date, ?, 23) IS NULL THEN 0 ELSE 1 END AS valida'
+					TO Database.{'ODBC_CINE_DEMO'}
+					VALUES(fecha));
+				COMMIT Database.{'ODBC_CINE_DEMO'};
+			END CONSULTA_FECHA;
+			SET fechaValida = Environment.Fecha.Fila[1].valida;
+		END IF;
+
+		-- El número de cine solo puede tener cifras (y no demasiadas)
+		IF COALESCE(cineId, '') = '' OR LENGTH(cineId) > 9 OR TRANSLATE(cineId, '0123456789', '') <> '' THEN
+			SET codigo = 'E003';
+			SET estado = 400;
+			SET mensaje = 'El numero de cine no es valido';
+		ELSEIF fechaValida = 0 THEN
 			SET codigo = 'E001';
 			SET estado = 400;
-			SET mensaje = 'Hay que indicar la fecha con el formato AAAA-MM-DD';
+			SET mensaje = 'Hay que indicar una fecha valida con el formato AAAA-MM-DD';
 		ELSE
 			-- 6. Comprobamos que el cine existe
 			CONSULTA_CINE : BEGIN ATOMIC
@@ -94,8 +111,8 @@ CREATE COMPUTE MODULE Cine_Sesiones
 	END;
 
 	CREATE PROCEDURE EscribirLog(IN nivel CHARACTER, IN texto CHARACTER) BEGIN
-		-- Prepara el texto de la traza (formato genérico, no es ningún estándar)
-		SET Environment.Log.Texto = nivel || ' - ' || texto;
+		-- Escribe la traza en el rastreo de usuario (formato genérico, no es ningún estándar)
+		LOG USER TRACE VALUES(nivel || ' - ' || texto);
 	END;
 END MODULE;
 ```
@@ -106,5 +123,5 @@ END MODULE;
 - Se comprueba primero si el cine existe para distinguir "cine inexistente" (404) de "sin sesiones ese día" (200).
 
 ## Para pensar
-- ¿Qué pasa si `cineId` no es un número, por ejemplo `abc`? ¿Cómo lo validarías antes de consultar?
-- ¿Y si la fecha tiene 10 caracteres pero no es una fecha real, como `2027-13-45`?
+- ¿Cómo devolverías un error claro si la base de datos está parada?
+- ¿Qué cambiarías para aceptar la fecha también en formato `DD/MM/AAAA`?

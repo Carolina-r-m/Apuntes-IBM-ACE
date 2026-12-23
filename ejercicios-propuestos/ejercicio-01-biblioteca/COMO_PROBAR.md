@@ -1,6 +1,6 @@
 # Cómo probar este ejercicio
 
-> **Sin probar.** Estos proyectos los he generado a mano a partir de la estructura de proyectos reales de ACE, pero no se han abierto en un Toolkit ni desplegado. Si el Toolkit marca algún error al importar, repasa las propiedades de los nodos (están indicadas abajo).
+> **Sin probar.** Estos proyectos no se han abierto en un Toolkit ni desplegado. Si el Toolkit marca algún error al importar, repasa las propiedades de los nodos (están indicadas abajo).
 
 ## 1. Importar en el Toolkit
 1. `File > Import > General > Existing Projects into Workspace`.
@@ -25,6 +25,7 @@ El gestor de colas es el que tenga tu nodo de integración. Si usas otro, indíc
 |---|---|
 | `mensaje_ok.json` | Salida con 2 libros (los de más de 100 páginas) y `total` 2 |
 | `mensaje_sin_titulo.json` | Error: falta el título en el libro 2 |
+| `mensaje_sin_paginas.json` | Error: faltan las páginas en el libro 1 |
 
 Si un mensaje da error, no llega a `BIBLIOTECA.SALIDA`. Mira dónde ha quedado en la cola de backout o en la `SYSTEM.DEAD.LETTER.QUEUE`, y en el log del servidor de integración.
 

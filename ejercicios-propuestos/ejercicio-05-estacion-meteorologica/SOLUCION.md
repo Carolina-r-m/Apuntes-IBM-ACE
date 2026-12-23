@@ -18,38 +18,50 @@ CREATE COMPUTE MODULE Meteo_Resumen
 		-- 3. Datos generales
 		DECLARE estacion CHARACTER InputRoot.JSON.Data.estacion;
 
-		-- 4. Si falta la estación o no hay lecturas, respondemos 400
-		IF estacion IS NULL OR NOT EXISTS(InputRoot.JSON.Data.lecturas.Item[]) THEN
+		-- 4. Primera pasada: solo comprobamos. Si algo está mal, "fallo" deja de estar vacío
+		DECLARE fallo CHARACTER '';
+		DECLARE posicion INTEGER 1;
+
+		-- El nombre se usa en el fichero: solo letras, números y espacios (nada de ..\ ni /)
+		IF TRIM(COALESCE(estacion, '')) = '' THEN
+			SET fallo = 'Falta la estacion';
+		ELSEIF TRANSLATE(UPPER(estacion), 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789 ', '') <> '' THEN
+			SET fallo = 'El nombre de la estacion solo admite letras, numeros y espacios';
+		ELSEIF NOT EXISTS(InputRoot.JSON.Data.lecturas.Item[]) THEN
+			SET fallo = 'No llega ninguna lectura';
+		END IF;
+
+		DECLARE refControl REFERENCE TO InputRoot.JSON.Data.lecturas.Item[1];
+		WHILE fallo = '' AND LASTMOVE(refControl) DO
+			IF refControl.temperatura IS NULL THEN
+				SET fallo = 'Falta la temperatura en la lectura ' || CAST(posicion AS CHARACTER);
+			ELSEIF CAST(refControl.temperatura AS DECIMAL) < -50 OR CAST(refControl.temperatura AS DECIMAL) > 60 THEN
+				SET fallo = 'Temperatura imposible en la lectura ' || CAST(posicion AS CHARACTER);
+			END IF;
+
+			SET posicion = posicion + 1;
+			MOVE refControl NEXTSIBLING REPEAT TYPE NAME;
+		END WHILE;
+
+		-- 5. Si hay algún fallo, respondemos 400 sin escribir el fichero
+		IF fallo <> '' THEN
 			SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;
 			CREATE LASTCHILD OF OutputRoot DOMAIN 'JSON';
-			SET OutputRoot.JSON.Data.error = 'Falta la estacion o la lista de lecturas';
-			CALL EscribirLog('ERROR', 'Peticion incorrecta');
-			-- Este camino no escribe fichero: lo sacamos por el terminal "alternate"
+			SET OutputRoot.JSON.Data.error = fallo;
+			CALL EscribirLog('ERROR', fallo);
 			PROPAGATE TO TERMINAL 'out1';
 			RETURN FALSE;
 		END IF;
 
-		-- 5. Nos colocamos en la primera lectura
+		-- 6. Segunda pasada: ya sabemos que los datos están bien
 		DECLARE refLectura REFERENCE TO InputRoot.JSON.Data.lecturas.Item[1];
-
-		-- 6. Variables para el resumen
-		DECLARE posicion INTEGER 1;
 		DECLARE suma DECIMAL 0;
 		DECLARE maxima DECIMAL;
 		DECLARE minima DECIMAL;
+		SET posicion = 1;
 
 		-- 7. Recorremos las lecturas
 		WHILE LASTMOVE(refLectura) DO
-			-- 7.1 Sin temperatura no podemos calcular: error 400 con la posición
-			IF refLectura.temperatura IS NULL THEN
-				SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400;
-				CREATE LASTCHILD OF OutputRoot DOMAIN 'JSON';
-				SET OutputRoot.JSON.Data.error = 'Falta la temperatura en la lectura ' || CAST(posicion AS CHARACTER);
-				CALL EscribirLog('ERROR', 'Falta la temperatura en la lectura ' || CAST(posicion AS CHARACTER));
-				PROPAGATE TO TERMINAL 'out1';
-				RETURN FALSE;
-			END IF;
-
 			DECLARE temp DECIMAL CAST(refLectura.temperatura AS DECIMAL);
 
 			-- 7.2 La primera lectura inicia máxima y mínima
@@ -99,8 +111,8 @@ CREATE COMPUTE MODULE Meteo_Resumen
 	END;
 
 	CREATE PROCEDURE EscribirLog(IN nivel CHARACTER, IN texto CHARACTER) BEGIN
-		-- Prepara el texto de la traza (formato genérico, no es ningún estándar)
-		SET Environment.Log.Texto = nivel || ' - ' || texto;
+		-- Escribe la traza en el rastreo de usuario (formato genérico, no es ningún estándar)
+		LOG USER TRACE VALUES(nivel || ' - ' || texto);
 	END;
 END MODULE;
 ```
@@ -111,6 +123,8 @@ END MODULE;
 - El Compute tiene que tener las salidas `out` y `out1` visibles (se activan con *Terminals* en el nodo).
 
 ## Por qué así
+- Primero se comprueba todo y después se calcula: así nunca queda un resultado a medias.
+- El nombre de la estación se limita a letras, números y espacios para que nadie pueda escribir el fichero fuera de su carpeta.
 - Los errores se responden **sin pasar por FileOutput**: no queremos ficheros con datos incorrectos.
 - `RETURN FALSE` tras un `PROPAGATE` evita que el mensaje salga también por `out`.
 - La primera lectura inicia `maxima` y `minima`; así no hay que inventar un valor de partida.

@@ -149,6 +149,78 @@
           ]
         }
       }
+    },
+    {
+      "name": "Cine que no es un numero",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{local}}/cine/cines/abc/sesiones?fecha=2027-01-15",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "cine",
+            "cines",
+            "abc",
+            "sesiones"
+          ],
+          "query": [
+            {
+              "key": "fecha",
+              "value": "2027-01-15"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fecha que no existe",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{local}}/cine/cines/1/sesiones?fecha=2027-13-45",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "cine",
+            "cines",
+            "1",
+            "sesiones"
+          ],
+          "query": [
+            {
+              "key": "fecha",
+              "value": "2027-13-45"
+            }
+          ]
+        }
+      }
     }
   ]
 }

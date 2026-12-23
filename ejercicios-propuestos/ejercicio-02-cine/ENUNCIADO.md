@@ -23,7 +23,7 @@ GET http://localhost:PUERTO/cine/cines/1/sesiones?fecha=2027-01-15
 
 ## Se pide
 1. Leer el `cineId` de la ruta (tercer segmento) y la `fecha` del query string.
-2. Si falta la `fecha` o no tiene 10 caracteres (`AAAA-MM-DD`), responder **400**.
+2. Si el número de cine no son cifras, o la `fecha` falta o no es una fecha real (`AAAA-MM-DD`), responder **400**.
 3. Si el cine no existe, responder **404**.
 4. Consultar las sesiones del cine en esa fecha, con el título de la película, **ordenadas por hora**.
 5. Recorrer las filas con `REFERENCE` + `WHILE` + `LASTMOVE` + `MOVE ... NEXTSIBLING` y construir la respuesta.
@@ -52,6 +52,8 @@ GET http://localhost:PUERTO/cine/cines/1/sesiones?fecha=2027-01-15
 | `.../cines/1/sesiones?fecha=2027-02-01` | 200 con `total` 0 |
 | `.../cines/9/sesiones?fecha=2027-01-15` | 404 |
 | `.../cines/1/sesiones` | 400 |
+| `.../cines/abc/sesiones?fecha=2027-01-15` | 400 |
+| `.../cines/1/sesiones?fecha=2027-13-45` | 400 |
 
 ## Pistas
 - Parámetros de la URL en el `LocalEnvironment`: [documentación del nodo HTTPInput](https://www.ibm.com/docs/es/integration-bus/10.0.0?topic=nodes-httpinput-node) (`HTTP.Input.Path` y `HTTP.Input.QueryString`).

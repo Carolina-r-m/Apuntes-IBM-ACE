@@ -1,0 +1,13 @@
+{
+  "pedido": {
+    "mesa": 1,
+    "lineas": {
+      "Item": [
+        {
+          "producto": "Cafe solo",
+          "cantidad": 1
+        }
+      ]
+    }
+  }
+}

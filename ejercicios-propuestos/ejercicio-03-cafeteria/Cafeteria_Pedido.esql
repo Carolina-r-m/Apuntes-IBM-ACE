@@ -25,13 +25,23 @@ CREATE COMPUTE MODULE Cafeteria_Pedido
 
 		-- 6. Recorremos las líneas una a una
 		WHILE LASTMOVE(refLinea) DO
-			-- 6.1 Pasamos los datos a números
-			DECLARE cantidad INTEGER CAST(refLinea.cantidad AS INTEGER);
+			-- 6.1 Si falta algún dato de la línea, error con la posición
+			IF refLinea.producto IS NULL OR refLinea.cantidad IS NULL OR refLinea.precio IS NULL THEN
+				THROW USER EXCEPTION MESSAGE 2951 VALUES('Faltan datos en la linea ' || CAST(posicion AS CHARACTER));
+			END IF;
+
+			-- 6.2 Pasamos los datos a números
+			DECLARE cantidad DECIMAL CAST(refLinea.cantidad AS DECIMAL);
 			DECLARE precio DECIMAL CAST(refLinea.precio AS DECIMAL);
 
-			-- 6.2 Si la cantidad no es válida, error con la posición
-			IF cantidad <= 0 THEN
+			-- La cantidad tiene que ser un número entero mayor que 0 (2.5 cafés no vale)
+			IF cantidad <= 0 OR cantidad <> FLOOR(cantidad) THEN
 				THROW USER EXCEPTION MESSAGE 2951 VALUES('Cantidad no valida en la linea ' || CAST(posicion AS CHARACTER));
+			END IF;
+
+			-- El precio tampoco puede ser 0 ni negativo
+			IF precio <= 0 THEN
+				THROW USER EXCEPTION MESSAGE 2951 VALUES('Precio no valido en la linea ' || CAST(posicion AS CHARACTER));
 			END IF;
 
 			-- 6.3 Calculamos el subtotal y lo copiamos a la salida
@@ -75,7 +85,7 @@ CREATE COMPUTE MODULE Cafeteria_Pedido
 	END;
 
 	CREATE PROCEDURE EscribirLog(IN nivel CHARACTER, IN texto CHARACTER) BEGIN
-		-- Prepara el texto de la traza (formato genérico, no es ningún estándar)
-		SET Environment.Log.Texto = nivel || ' - ' || texto;
+		-- Escribe la traza en el rastreo de usuario (formato genérico, no es ningún estándar)
+		LOG USER TRACE VALUES(nivel || ' - ' || texto);
 	END;
 END MODULE;

@@ -20,4 +20,4 @@ Cada ejercicio trae:
 - `COMO_PROBAR.md`: pasos de importación, base de datos, colas y pruebas.
 - `postman/` (ejercicios HTTP) o `mq/` (ejercicios con colas, para MQ Explorer).
 
-> Los proyectos del Toolkit están generados a mano y **no se han abierto en un Toolkit real**. Si algo marca error al importar, revisa las propiedades de los nodos que indica cada `COMO_PROBAR.md`.
+> Los proyectos del Toolkit **no se han abierto en un Toolkit real**. Si algo marca error al importar, revisa las propiedades de los nodos que indica cada `COMO_PROBAR.md`.

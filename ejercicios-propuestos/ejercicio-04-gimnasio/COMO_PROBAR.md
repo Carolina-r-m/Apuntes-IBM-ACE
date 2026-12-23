@@ -1,6 +1,6 @@
 # Cómo probar este ejercicio
 
-> **Sin probar.** Estos proyectos los he generado a mano a partir de la estructura de proyectos reales de ACE, pero no se han abierto en un Toolkit ni desplegado. Si el Toolkit marca algún error al importar, repasa las propiedades de los nodos (están indicadas abajo).
+> **Sin probar.** Estos proyectos no se han abierto en un Toolkit ni desplegado. Si el Toolkit marca algún error al importar, repasa las propiedades de los nodos (están indicadas abajo).
 
 ## 1. Importar en el Toolkit
 1. `File > Import > General > Existing Projects into Workspace`.

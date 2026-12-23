@@ -25,9 +25,9 @@ Content-Type: application/json
 ```
 
 ## Se pide
-1. Comprobar que vienen los cuatro campos. Si falta alguno: **400**, diciendo cuál.
+1. Comprobar que vienen los cuatro campos y no están vacíos. Si falta alguno: **400**, diciendo cuál. Además, el `dni` son 8 cifras y una letra, y `nombre` y `email` no pueden pasar del tamaño de su columna.
 2. Comprobar que el `plan` es `BASICO` o `PREMIUM`. Si no: **400**.
-3. Comprobar que el `email` contiene una `@` (función `CONTAINS`). Si no: **400**.
+3. Comprobar que el `email` contiene una `@` (función `CONTAINS`) y tiene la forma `algo@algo.algo`. Si no: **400**.
 4. Comprobar si ya existe un socio con ese `dni`. Si existe: **409**.
 5. Si todo está bien, insertar el socio y responder **201** con un mensaje.
 6. Escribir una traza al empezar y otra al terminar (ver [trazas](../../06-trazas-logs/README.md)).
@@ -39,6 +39,7 @@ Content-Type: application/json
 | Falta el email | 400 | `Falta el campo email` |
 | Plan `ORO` | 400 | `El plan debe ser BASICO o PREMIUM` |
 | Email sin `@` | 400 | `El email no es valido` |
+| DNI `123` | 400 | `El DNI no es valido` |
 | DNI `11111111A` (ya existe) | 409 | `Ya existe un socio con el DNI 11111111A` |
 
 ## Pistas

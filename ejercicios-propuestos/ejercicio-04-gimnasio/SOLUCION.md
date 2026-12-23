@@ -14,10 +14,11 @@ CREATE COMPUTE MODULE Gimnasio_Alta
 		CALL EscribirLog('INFO', 'Inicio del flujo Gimnasio_Alta');
 
 		-- 3. Leemos los datos del cuerpo
-		DECLARE dni CHARACTER InputRoot.JSON.Data.dni;
-		DECLARE nombre CHARACTER InputRoot.JSON.Data.nombre;
-		DECLARE email CHARACTER InputRoot.JSON.Data.email;
-		DECLARE tipoPlan CHARACTER InputRoot.JSON.Data.plan;
+		-- Quitamos espacios de los extremos; DNI y plan, además, en mayúsculas
+		DECLARE dni CHARACTER UPPER(TRIM(InputRoot.JSON.Data.dni));
+		DECLARE nombre CHARACTER TRIM(InputRoot.JSON.Data.nombre);
+		DECLARE email CHARACTER TRIM(InputRoot.JSON.Data.email);
+		DECLARE tipoPlan CHARACTER UPPER(TRIM(InputRoot.JSON.Data.plan));
 
 		-- 4. Resultado: si todo va bien se queda así
 		DECLARE codigo CHARACTER 'OK';
@@ -25,17 +26,23 @@ CREATE COMPUTE MODULE Gimnasio_Alta
 		DECLARE estado INTEGER 201;
 
 		-- 5. Validaciones, de la más básica a la más cara (la BD va la última)
-		IF dni IS NULL THEN
+		IF COALESCE(dni, '') = '' THEN
 			SET codigo = 'E001'; SET estado = 400; SET mensaje = 'Falta el campo dni';
-		ELSEIF nombre IS NULL THEN
+		ELSEIF COALESCE(nombre, '') = '' THEN
 			SET codigo = 'E001'; SET estado = 400; SET mensaje = 'Falta el campo nombre';
-		ELSEIF email IS NULL THEN
+		ELSEIF COALESCE(email, '') = '' THEN
 			SET codigo = 'E001'; SET estado = 400; SET mensaje = 'Falta el campo email';
-		ELSEIF tipoPlan IS NULL THEN
+		ELSEIF COALESCE(tipoPlan, '') = '' THEN
 			SET codigo = 'E001'; SET estado = 400; SET mensaje = 'Falta el campo plan';
+		ELSEIF LENGTH(dni) <> 9 OR TRANSLATE(SUBSTRING(dni FROM 1 FOR 8), '0123456789', '') <> ''
+				OR TRANSLATE(SUBSTRING(dni FROM 9 FOR 1), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '') <> '' THEN
+			SET codigo = 'E005'; SET estado = 400; SET mensaje = 'El DNI no es valido';
+		ELSEIF LENGTH(nombre) > 60 OR LENGTH(email) > 80 THEN
+			-- Son los tamaños de las columnas: si no, fallaría la base de datos
+			SET codigo = 'E006'; SET estado = 400; SET mensaje = 'El nombre o el email son demasiado largos';
 		ELSEIF tipoPlan <> 'BASICO' AND tipoPlan <> 'PREMIUM' THEN
 			SET codigo = 'E002'; SET estado = 400; SET mensaje = 'El plan debe ser BASICO o PREMIUM';
-		ELSEIF NOT CONTAINS(email, '@') THEN
+		ELSEIF NOT CONTAINS(email, '@') OR email NOT LIKE '_%@_%._%' THEN
 			SET codigo = 'E003'; SET estado = 400; SET mensaje = 'El email no es valido';
 		ELSE
 			-- 6. Miramos si ya existe un socio con ese DNI
@@ -79,8 +86,8 @@ CREATE COMPUTE MODULE Gimnasio_Alta
 	END;
 
 	CREATE PROCEDURE EscribirLog(IN nivel CHARACTER, IN texto CHARACTER) BEGIN
-		-- Prepara el texto de la traza (formato genérico, no es ningún estándar)
-		SET Environment.Log.Texto = nivel || ' - ' || texto;
+		-- Escribe la traza en el rastreo de usuario (formato genérico, no es ningún estándar)
+		LOG USER TRACE VALUES(nivel || ' - ' || texto);
 	END;
 END MODULE;
 ```

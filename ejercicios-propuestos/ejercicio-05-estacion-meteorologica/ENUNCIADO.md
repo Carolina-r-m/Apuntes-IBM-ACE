@@ -30,8 +30,8 @@ Content-Type: application/json
 1. Recorrer las lecturas con `REFERENCE` + `WHILE` + `LASTMOVE` + `MOVE ... NEXTSIBLING`.
 2. Calcular la temperatura **máxima**, la **mínima** y la **media**.
 3. Marcar cada lectura como `FRIO` (menos de 10), `TEMPLADO` (de 10 a 20) o `CALIDO` (más de 20).
-4. Si falta `estacion` o la lista está vacía, responder **400**.
-5. Si una lectura no tiene `temperatura`, responder **400** indicando la posición.
+4. Si falta `estacion`, tiene caracteres que no sean letras, números o espacios, o la lista está vacía, responder **400**. El nombre se usa para el fichero, así que no puede llevar rutas.
+5. Si una lectura no tiene `temperatura`, o está fuera de -50 a 60, responder **400** indicando la posición. Se comprueba todo **antes** de calcular.
 6. Guardar el resumen en un fichero con el nombre `resumen_<estacion>.json` (sin espacios).
 7. Responder **200** con el resumen.
 8. Escribir una traza al empezar y otra al terminar (ver [trazas](../../06-trazas-logs/README.md)).

@@ -137,6 +137,90 @@
       }
     },
     {
+      "name": "Nombre con ruta",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/meteo/lecturas",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "meteo",
+            "lecturas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estacion\": \"../fuera\",\n  \"lecturas\": [\n    {\n      \"hora\": \"08:00\",\n      \"temperatura\": 6.5\n    },\n    {\n      \"hora\": \"12:00\",\n      \"temperatura\": 14.0\n    },\n    {\n      \"hora\": \"16:00\",\n      \"temperatura\": 17.5\n    },\n    {\n      \"hora\": \"20:00\",\n      \"temperatura\": 9.0\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Temperatura imposible",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/meteo/lecturas",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "meteo",
+            "lecturas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estacion\": \"Estacion Norte\",\n  \"lecturas\": [\n    {\n      \"hora\": \"08:00\",\n      \"temperatura\": 200\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "Lectura sin temperatura",
       "event": [
         {

@@ -32,7 +32,8 @@ MQInput (CAFETERIA.PEDIDOS) --> Compute --> MQOutput (CAFETERIA.RESUMEN)
 5. Lanzar un error si:
    - falta la `mesa`,
    - el pedido no tiene líneas,
-   - una línea tiene `cantidad` menor o igual que 0 (indicando en qué posición está).
+   - a una línea le falta `producto`, `cantidad` o `precio`,
+   - la `cantidad` no es un entero mayor que 0, o el `precio` no es mayor que 0 (indicando siempre la posición).
 6. Escribir una traza al empezar y otra al terminar (ver [trazas](../../06-trazas-logs/README.md)).
 
 ## Salida esperada con el ejemplo

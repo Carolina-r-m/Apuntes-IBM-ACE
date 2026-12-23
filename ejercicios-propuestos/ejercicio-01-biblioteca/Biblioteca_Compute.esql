@@ -7,6 +7,12 @@ CREATE COMPUTE MODULE Biblioteca_Compute
 		-- 2. Traza de inicio
 		CALL EscribirLog('INFO', 'Inicio del flujo Biblioteca');
 
+		-- Si no llega ningún libro, no hay nada que hacer: error
+		IF NOT EXISTS(InputRoot.JSON.Data.libros.Item[]) THEN
+			CALL EscribirLog('ERROR', 'No llega ningun libro');
+			THROW USER EXCEPTION MESSAGE 2951 VALUES('No llega ningun libro');
+		END IF;
+
 		-- 3. Nos colocamos en el primer libro de la lista
 		DECLARE refEntrada REFERENCE TO InputRoot.JSON.Data.libros.Item[1];
 
@@ -17,9 +23,15 @@ CREATE COMPUTE MODULE Biblioteca_Compute
 		-- 5. Recorremos la lista libro a libro
 		WHILE LASTMOVE(refEntrada) DO
 			-- 5.1 Si falta el título, lanzamos un error con la posición
-			IF refEntrada.titulo IS NULL THEN
+			IF TRIM(COALESCE(refEntrada.titulo, '')) = '' THEN
 				CALL EscribirLog('ERROR', 'Falta el titulo en el libro ' || CAST(posicion AS CHARACTER));
 				THROW USER EXCEPTION MESSAGE 2951 VALUES('Falta el titulo en el libro ' || CAST(posicion AS CHARACTER));
+			END IF;
+
+			-- Sin páginas no sabemos si hay que copiarlo: error (antes se saltaba sin avisar)
+			IF refEntrada.paginas IS NULL THEN
+				CALL EscribirLog('ERROR', 'Faltan las paginas en el libro ' || CAST(posicion AS CHARACTER));
+				THROW USER EXCEPTION MESSAGE 2951 VALUES('Faltan las paginas en el libro ' || CAST(posicion AS CHARACTER));
 			END IF;
 
 			-- 5.2 Si tiene más de 100 páginas, lo copiamos
@@ -54,7 +66,7 @@ CREATE COMPUTE MODULE Biblioteca_Compute
 	END;
 
 	CREATE PROCEDURE EscribirLog(IN nivel CHARACTER, IN texto CHARACTER) BEGIN
-		-- Prepara el texto de la traza (formato genérico, no es ningún estándar)
-		SET Environment.Log.Texto = nivel || ' - ' || texto;
+		-- Escribe la traza en el rastreo de usuario (formato genérico, no es ningún estándar)
+		LOG USER TRACE VALUES(nivel || ' - ' || texto);
 	END;
 END MODULE;

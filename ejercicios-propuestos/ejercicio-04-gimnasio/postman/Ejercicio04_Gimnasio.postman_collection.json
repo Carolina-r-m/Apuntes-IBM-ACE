@@ -179,6 +179,48 @@
       }
     },
     {
+      "name": "DNI mal escrito",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado 400\", function () { pm.response.to.have.status(400); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{local}}/gimnasio/socios",
+          "host": [
+            "{{local}}"
+          ],
+          "path": [
+            "gimnasio",
+            "socios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"123\",\n  \"nombre\": \"Ana Nueva\",\n  \"email\": \"ana@ejemplo.test\",\n  \"plan\": \"PREMIUM\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "DNI repetido",
       "event": [
         {

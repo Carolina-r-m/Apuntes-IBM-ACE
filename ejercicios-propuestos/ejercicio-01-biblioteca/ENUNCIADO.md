@@ -21,7 +21,7 @@ MQInput (BIBLIOTECA.ENTRADA) --> Compute --> MQOutput (BIBLIOTECA.SALIDA)
 1. Recorrer la lista con `REFERENCE` + `WHILE` + `LASTMOVE` + `MOVE ... NEXTSIBLING`.
 2. Copiar a la salida solo los libros de **más de 100 páginas**.
 3. Añadir al final el campo `total` con cuántos libros se han copiado.
-4. Si un libro **no tiene título**, lanzar un error indicando en qué posición está.
+4. Si no llega ningún libro, o un libro **no tiene título** (o está vacío) o **no tiene páginas**, lanzar un error indicando en qué posición está.
 5. Escribir una traza al empezar y otra al terminar (ver [trazas](../../06-trazas-logs/README.md)).
 
 ## Salida esperada con el ejemplo

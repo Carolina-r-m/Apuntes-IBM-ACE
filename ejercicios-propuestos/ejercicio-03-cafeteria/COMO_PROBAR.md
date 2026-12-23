@@ -1,6 +1,6 @@
 # Cómo probar este ejercicio
 
-> **Sin probar.** Estos proyectos los he generado a mano a partir de la estructura de proyectos reales de ACE, pero no se han abierto en un Toolkit ni desplegado. Si el Toolkit marca algún error al importar, repasa las propiedades de los nodos (están indicadas abajo).
+> **Sin probar.** Estos proyectos no se han abierto en un Toolkit ni desplegado. Si el Toolkit marca algún error al importar, repasa las propiedades de los nodos (están indicadas abajo).
 
 ## 1. Importar en el Toolkit
 1. `File > Import > General > Existing Projects into Workspace`.
@@ -27,6 +27,7 @@ El gestor de colas es el que tenga tu nodo de integración. Si usas otro, indíc
 | `pedido_pequeno.json` | Total 3.00, descuento 0, `totalFinal` 3.00 |
 | `pedido_cantidad_cero.json` | Error: cantidad no válida en la línea 2 |
 | `pedido_sin_mesa.json` | Error: falta el número de mesa |
+| `pedido_sin_precio.json` | Error: faltan datos en la línea 1 |
 
 Si un mensaje da error, no llega a `CAFETERIA.RESUMEN`. Mira dónde ha quedado en la cola de backout o en la `SYSTEM.DEAD.LETTER.QUEUE`, y en el log del servidor de integración.
 
