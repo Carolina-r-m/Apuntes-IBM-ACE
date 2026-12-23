@@ -1,0 +1,34 @@
+-- BASE DE DATOS INVENTADA para el ejercicio 04 (gimnasio). Todos los datos son ficticios.
+-- Ejecutar entero (F5) en SQL Server Management Studio.
+
+USE master;
+GO
+
+DROP DATABASE IF EXISTS GIMNASIO_DEMO;
+GO
+
+CREATE DATABASE GIMNASIO_DEMO;
+GO
+
+USE GIMNASIO_DEMO;
+GO
+
+CREATE TABLE dbo.SOCIOS(
+	ID INT IDENTITY(1,1) PRIMARY KEY,
+	DNI VARCHAR(9) NOT NULL UNIQUE,
+	NOMBRE VARCHAR(60) NOT NULL,
+	EMAIL VARCHAR(80) NOT NULL,
+	TIPO_PLAN VARCHAR(10) NOT NULL CHECK (TIPO_PLAN IN ('BASICO', 'PREMIUM')),
+	FECHA_ALTA DATE NOT NULL DEFAULT CAST(GETDATE() AS DATE)
+	);
+GO
+
+INSERT INTO dbo.SOCIOS (DNI, NOMBRE, EMAIL, TIPO_PLAN, FECHA_ALTA) VALUES
+  ('11111111A', 'Marta Ejemplo',  'marta@ejemplo.test',  'BASICO',  '2026-11-02'),
+  ('22222222B', 'Pablo Muestra',  'pablo@ejemplo.test',  'PREMIUM', '2026-11-15'),
+  ('33333333C', 'Lucia Prueba',   'lucia@ejemplo.test',  'BASICO',  '2026-12-01');
+GO
+
+-- Comprobacion: deben salir 3 socios
+SELECT COUNT(*) AS SOCIOS FROM dbo.SOCIOS;
+GO
